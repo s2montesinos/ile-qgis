@@ -1,4 +1,4 @@
-"""Algoritmos de Processing de ILE Free: se ejecutan en segundo plano, admiten lotes y el Modelador gráfico.
+"""Algoritmos de Processing de ILE: se ejecutan en segundo plano, admiten lotes y el Modelador gráfico.
 
 Dos entradas, nada más:
   · «Calcular ILE desde la nube»: se elige el satélite (Sentinel-2, Landsat 8/9, Landsat 4-5/7 o ASTER) y se lee solo la zona
@@ -405,4 +405,4 @@ def _cuenta_qgis(cfg):
 def _carpeta_ast05():
     """Caché de los gránulos AST_05 descargados (perfil de QGIS: sobrevive a las actualizaciones del complemento)."""
     from qgis.core import QgsApplication
-    return os.path.join(QgsApplication.qgisSettingsDirPath(), "ile_free", "cache_ast05")
+    return os.path.join(QgsApplication.qgisSettingsDirPath(), "ile", "cache_ast05")

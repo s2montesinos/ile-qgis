@@ -1,6 +1,6 @@
-"""Idioma de ILE Free: español (el original) e inglés.
+"""Idioma de ILE: español (el original) e inglés.
 
-    tr(texto)        traduce con el diccionario del idioma activo (i18n/ile_free_<idioma>.json: {"texto en español":
+    tr(texto)        traduce con el diccionario del idioma activo (i18n/ile_<idioma>.json: {"texto en español":
                      "traducción"}). Con variables: tr("… {n} …").format(n=…), nunca f-strings (la cadena a traducir
                      tiene que ser fija). Lo que no está en el diccionario sale en español: nunca se rompe nada.
     instalar()       elige el idioma según el de QGIS y carga el diccionario; se llama en classFactory, ANTES de importar
@@ -104,7 +104,7 @@ def instalar(forzar=None):
     elegido = forzar or ("es" if _idioma_qgis() == "es" else "en")
     _ACTIVO.update(idioma="es", dic={}, catalogo={}, patrones=None)
     if elegido != "es":
-        dic = _leer(f"ile_free_{elegido}.json")
+        dic = _leer(f"ile_{elegido}.json")
         if dic:
             _ACTIVO.update(idioma=elegido, dic=dic, catalogo=_leer(f"catalogo_{elegido}.json"), patrones=None)
     return _ACTIVO["idioma"]

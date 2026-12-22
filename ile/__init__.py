@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ILE Free — Índices Litológicos Espectrales para QGIS.
+"""ILE — Índices Litológicos Espectrales para QGIS.
 
 Copyright (C) 2024-2026 Salomón Montesinos Melendo (GEODIM).
 Este programa es software libre: puede redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública

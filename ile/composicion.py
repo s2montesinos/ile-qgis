@@ -139,7 +139,7 @@ def componer(proyecto, capa, fondo=None, titulo=None):
     except OSError:
         pass
     pie = QgsLayoutItemLabel(lay)
-    pie.setText(tr("Sistema de referencia: {crs} · {fecha} · ILE Free {v} (GEODIM)").format(
+    pie.setText(tr("Sistema de referencia: {crs} · {fecha} · ILE {v} (GEODIM)").format(
         crs=capa.crs().authid() or capa.crs().description(), fecha=time.strftime("%d/%m/%Y"), v=version_plugin))
     pie.setFont(QFont("Arial", 7))
     pie.attemptMove(QgsLayoutPoint(200, 190, MM)); pie.attemptResize(QgsLayoutSize(88, 10, MM))

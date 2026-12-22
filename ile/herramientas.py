@@ -538,7 +538,7 @@ def clases_litologicas(aoi, poligono, ruta):
     from osgeo import ogr, osr
     from qgis.core import QgsApplication
     from .ile_core import litologia as lit
-    lit.CARPETA_CACHE = os.path.join(QgsApplication.qgisSettingsDirPath(), "ile_free", "macrostrat")
+    lit.CARPETA_CACHE = os.path.join(QgsApplication.qgisSettingsDirPath(), "ile", "macrostrat")
     unidades, _, z = lit.macrostrat(tuple(aoi))
     if not unidades:
         return None, [], z

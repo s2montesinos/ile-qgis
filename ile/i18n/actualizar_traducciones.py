@@ -1,5 +1,5 @@
-"""Textos a traducir de ILE Free: las llamadas tr("…") del código (con el módulo ast) frente al diccionario inglés
-(ile_free_en.json, {"texto en español": "traducción"}), que es la fuente: los textos nuevos se añaden ahí a mano.
+"""Textos a traducir de ILE: las llamadas tr("…") del código (con el módulo ast) frente al diccionario inglés
+(ile_en.json, {"texto en español": "traducción"}), que es la fuente: los textos nuevos se añaden ahí a mano.
 
     python actualizar_traducciones.py              textos que faltan en el diccionario
     python actualizar_traducciones.py --sin-tr     además, textos con pinta de frase que aún no pasan por tr()
@@ -16,7 +16,7 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(AQUI)
-DIC = os.path.join(AQUI, "ile_free_en.json")
+DIC = os.path.join(AQUI, "ile_en.json")
 CAT_EN = os.path.join(AQUI, "catalogo_en.json")
 FRASE = re.compile(r"[a-záéíóúñ]{3,}[,:;.]? +[a-záéíóúñ]{2,}", re.I)
 VARIABLE = re.compile(r"\{[^{}]*\}")

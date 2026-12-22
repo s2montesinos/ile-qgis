@@ -2,7 +2,7 @@
 y convertidos en el equipo. Después, «Contexto de la zona» y «Análisis completo» los usan sin conexión y sin elegir la carpeta
 .gdb (como ILE Pro, que los lleva integrados).
 
-Se guardan en la carpeta del perfil de QGIS (<perfil>\\ile_free\\datos_mundiales): sobreviven a las actualizaciones del
+Se guardan en la carpeta del perfil de QGIS (<perfil>\\ile\\datos_mundiales): sobreviven a las actualizaciones del
 complemento. Para pruebas o para compartir una carpeta, la variable de entorno ILE_DATOS_MUNDIALES manda sobre todo.
 """
 import os
@@ -20,9 +20,9 @@ GLIM_TIF, MRDS_NPZ = "glim_30s.tif", "mrds.npz"
 
 
 def carpeta():
-    """Carpeta de los datos mundiales: ILE_DATOS_MUNDIALES > la elegida (ajustes) > <perfil de QGIS>\\ile_free\\datos_mundiales."""
+    """Carpeta de los datos mundiales: ILE_DATOS_MUNDIALES > la elegida (ajustes) > <perfil de QGIS>\\ile\\datos_mundiales."""
     return (os.environ.get("ILE_DATOS_MUNDIALES") or QgsSettings().value(AJUSTE, "")
-            or os.path.join(QgsApplication.qgisSettingsDirPath(), "ile_free", "datos_mundiales"))
+            or os.path.join(QgsApplication.qgisSettingsDirPath(), "ile", "datos_mundiales"))
 
 
 def ruta_glim():
@@ -74,7 +74,7 @@ class ILEDatosMundiales(QgsProcessingAlgorithm):
                   "oficial que enlaza la Universität Hamburg (1,1 GB) o la .gdb / el .zip que ya tengas. Se convierte a una malla "
                   "de 30″ (unos 1 km) con las 16 clases: 20 MB. Tarda unos minutos. Para zonas pequeñas, la .gdb da más detalle "
                   "(polígonos): puedes seguir indicándola en «Contexto de la zona».</li></ul>"
-                  "<p>Se guardan en la carpeta del perfil de QGIS (<code>ile_free\\datos_mundiales</code>) y sobreviven a las "
+                  "<p>Se guardan en la carpeta del perfil de QGIS (<code>ile\\datos_mundiales</code>) y sobreviven a las "
                   "actualizaciones del complemento. Estado actual: {estado}.</p>").format(estado=estado())
 
     def initAlgorithm(self, config=None):

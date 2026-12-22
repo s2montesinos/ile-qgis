@@ -1,4 +1,4 @@
-"""Clase principal de ILE Free: registra el proveedor de Processing y añade su menú e icono a Complementos."""
+"""Clase principal de ILE: registra el proveedor de Processing y añade su menú e icono a Complementos."""
 import os
 
 from qgis.core import QgsApplication

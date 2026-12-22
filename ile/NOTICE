@@ -1,0 +1,23 @@
+ILE - Spectral Lithological Indices (QGIS plugin)
+Copyright (C) 2024-2026 Salomon Montesinos Melendo - GEODIM
+
+ILE Free is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text (GPLv3).
+
+Trademarks and branding
+    "ILE" and "GEODIM" are trademarks of GEODIM (Salomon Montesinos Melendo).
+    The GPL covers the source code, not these names or logos: redistributed or
+    modified versions must keep this copyright notice and must NOT use the
+    "ILE" or "GEODIM" names, logos or branding in a way that suggests they are
+    endorsed by, or originate from, GEODIM.
+
+Editions
+    ILE Free (this package) is the open-source edition, published for the QGIS
+    community under GPLv3.
+    ILE Pro is a separate, commercial product of GEODIM. It is NOT open source
+    and is NOT distributed here; its methods are protected. For commercial
+    projects, demonstrations or licensing of ILE Pro, contact GEODIM.
+
+Contact: s2montesinos@geodim.es - https://www.geodim.es
