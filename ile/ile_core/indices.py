@@ -28,21 +28,39 @@ def bandas_de(expresion, sensor):
 
 
 def compilar(expresion, sensor):
-    """Traduce la expresión a un árbol AST seguro con nombres de banda. Devuelve (código, bandas)."""
+    """Traduce la expresión a un árbol AST seguro con nombres de banda. Devuelve (arbol, bandas)."""
     num = S.NUMERACION[sensor]
     texto = _TOKEN.sub(lambda m: num[m.group(0)], expresion.replace(" ", ""))
     arbol = ast.parse(texto, mode="eval")
     for nodo in ast.walk(arbol):
         if not isinstance(nodo, _PERMITIDOS):
             raise ValueError(f"Expresión no permitida: '{expresion}' ({type(nodo).__name__})")
-    return compile(arbol, "<indice>", "eval"), bandas_de(expresion, sensor)
+    return arbol, bandas_de(expresion, sensor)
+
+
+_OPS = {ast.Add: np.add, ast.Sub: np.subtract, ast.Mult: np.multiply, ast.Div: np.divide}
+
+
+def _calcular(nodo, entorno):
+    """Evalúa el AST YA validado (solo + - * /, negación, paréntesis y nombres de banda). No usa eval()."""
+    if isinstance(nodo, ast.Expression):
+        return _calcular(nodo.body, entorno)
+    if isinstance(nodo, ast.BinOp) and type(nodo.op) in _OPS:
+        return _OPS[type(nodo.op)](_calcular(nodo.left, entorno), _calcular(nodo.right, entorno))
+    if isinstance(nodo, ast.UnaryOp) and isinstance(nodo.op, ast.USub):
+        return np.negative(_calcular(nodo.operand, entorno))
+    if isinstance(nodo, ast.Name):
+        return entorno[nodo.id]
+    raise ValueError(f"Nodo no permitido en la expresión: {type(nodo).__name__}")
 
 
 def evaluar(expresion, sensor, datos):
-    """Calcula el índice sobre un dict banda -> array (reflectancia). Divisiones por cero -> NaN."""
-    codigo, bandas = compilar(expresion, sensor)
+    """Calcula el índice sobre un dict banda -> array (reflectancia). Divisiones por cero -> NaN.
+    Evaluador propio sobre el AST validado (sin eval()): aritmética de bandas con numpy."""
+    arbol, bandas = compilar(expresion, sensor)
+    entorno = {b: datos[b].astype("float32") for b in bandas}
     with np.errstate(divide="ignore", invalid="ignore"):
-        r = eval(codigo, {"__builtins__": {}}, {b: datos[b].astype("float32") for b in bandas})
+        r = _calcular(arbol, entorno)
     r = np.asarray(r, dtype="float32")
     r[~np.isfinite(r)] = np.nan
     return r

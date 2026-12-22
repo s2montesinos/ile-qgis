@@ -1,0 +1,9 @@
+[bandit]
+# Avisos auditados y seguros (no son criticos):
+#  B310 urllib.urlopen  -> solo endpoints HTTPS fijos de archivos de satelite ABIERTOS (AWS Earth Search,
+#       Microsoft Planetary Computer, NASA CMR/Earthdata), siempre con timeout; no se abren esquemas file:/ ni de usuario.
+#  B405/B314 xml.etree  -> solo se parsea XML de servicios WFS/Macrostrat conocidos; la ElementTree de la stdlib no
+#       expande entidades externas. Sin dependencias externas (el nucleo lo comparte la version de escritorio).
+#  B608 SQL             -> SELECT/CASE construido con valores INTERNOS (reclasificacion GLiM y nombre de capa del
+#       propio fichero GLiM), sin entrada de usuario; se ejecuta con GDAL sobre datos abiertos.
+skips = B310,B314,B405,B608
