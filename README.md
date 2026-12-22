@@ -26,7 +26,7 @@ After install you get the **ILE** menu and toolbar icon (main entry: *Full analy
 A multispectral index measures a **family of absorptions**, not a single mineral. Sentinel‑2 and Landsat have only two SWIR bands, so they do not separate kaolinite from dickite/montmorillonite, nor calcite from dolomite. ASTER separates groups. The full table (per satellite, with references and “what it can NOT distinguish”) is in the plugin help: *Plugins → ILE → “What each index can and cannot distinguish”*.
 
 ## License
-GPL v3 or later (see `LICENSE` and `NOTICE`). "ILE" and "GEODIM" are trademarks of GEODIM; ILE Pro is a separate commercial product (not distributed here). © 2024–2026 Salomón Montesinos Melendo — [GEODIM](https://www.geodim.es).
+GPL v3 or later (see `LICENSE` and `NOTICE`). "ILE" and "GEODIM" are trademarks of GEODIM. ILE Free (this plugin) is the open-source edition; **ILE Pro** is GEODIM's much more complete and advanced standalone **desktop application** for mineral exploration (commercial, not distributed here) — for projects, demos or licensing, **contact GEODIM**. © 2024–2026 Salomón Montesinos Melendo — [GEODIM](https://www.geodim.es).
 
 ---
 
@@ -47,4 +47,4 @@ Complemento de QGIS para exploración geológica y minera con **imágenes gratui
 
 **Instalación:** desde el **Repositorio oficial de complementos de QGIS** (busca *ILE*; activa “Mostrar también los complementos experimentales”), o *Complementos → Instalar a partir de ZIP* con `ILE_<versión>.zip`.
 
-**Licencia:** GPL v3 o posterior (ver `LICENSE` y `NOTICE`). «ILE» y «GEODIM» son marcas de GEODIM; ILE Pro es un producto comercial aparte (no se distribuye aquí). © 2024–2026 Salomón Montesinos Melendo — [GEODIM](https://www.geodim.es).
+**Licencia:** GPL v3 o posterior (ver `LICENSE` y `NOTICE`). «ILE» y «GEODIM» son marcas de GEODIM. ILE Free (este complemento) es la edición de código abierto; **ILE Pro** es la aplicación de **escritorio** de GEODIM, mucho más completa y desarrollada, para exploración mineral (comercial, no se distribuye aquí): para proyectos, demos o licencias, **contacta con GEODIM**. © 2024–2026 Salomón Montesinos Melendo — [GEODIM](https://www.geodim.es).
