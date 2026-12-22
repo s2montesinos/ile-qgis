@@ -1,0 +1,241 @@
+{
+ "fe3_ct": {
+  "nombre": "Iron oxides and hydroxides",
+  "familia": "Fe3+ (ferric oxides and hydroxides)",
+  "que_mide": "Red/blue slope caused by Fe3+ charge transfer (hematite, goethite, jarosite, limonite).",
+  "que_no_distingue": "Gossan versus laterite or red soil; hematite versus goethite.",
+  "lectura": "High: surfaces with iron oxides and hydroxides (red and ochre tones)."
+ },
+ "fe3_ferrico": {
+  "nombre": "Ferric iron",
+  "familia": "Fe3+ (ferric oxides and hydroxides)",
+  "que_mide": "Red/green slope of Fe3+. In Sentinel-2 and Landsat, highly correlated with the previous one; in ASTER (no blue band) it is the visible ferric index.",
+  "que_no_distingue": "Gossan versus laterite or red soil; hematite versus goethite.",
+  "lectura": "High: ferric iron at the surface."
+ },
+ "fe3_swir": {
+  "nombre": "Ferric oxides (SWIR/NIR)",
+  "familia": "Fe3+ (ferric oxides and hydroxides)",
+  "que_mide": "SWIR1/NIR contrast: high in Fe oxides and bare soils, low in vegetation.",
+  "que_no_distingue": "Oxides versus bright dry soil; very sensitive to vegetation (apply the mask).",
+  "lectura": "High: ferric oxides and dry bare soil; low: vegetation."
+ },
+ "gossan": {
+  "nombre": "Gossan",
+  "familia": "Fe3+ (ferric oxides and hydroxides)",
+  "que_mide": "SWIR1/red: oxidised surfaces that are bright in the SWIR.",
+  "que_no_distingue": "Gossan versus lateritic crusts or red sands.",
+  "lectura": "High: oxidised surfaces bright in the SWIR (gossans, oxidation caps).",
+  "nota": "ILE_Resumen.xlsx listed TM 7/3 and OLI 7/4 (SWIR2) against ASTER 4/2 and S2 11/4 (SWIR1). It is unified to SWIR1 (OLI 6/4), consistent with the ASTER reference."
+ },
+ "fe2": {
+  "nombre": "Ferrous iron",
+  "familia": "Fe2+ (ferrous silicates)",
+  "que_mide": "Broad Fe2+ absorption around 1 µm (amphiboles, pyroxenes, Fe-chlorite, biotite) + visible slope.",
+  "que_no_distingue": "Which ferrous silicate it is; mafic rocks versus chloritic alteration.",
+  "lectura": "High: rocks and alteration with ferrous silicates (mafic rocks, chloritisation)."
+ },
+ "fe2_silicatos": {
+  "nombre": "Ferrous silicates (SWIR)",
+  "familia": "Fe2+ (ferrous silicates)",
+  "que_mide": "Drop in reflectance towards 1.65 µm (band 4) caused by the tail of the broad Fe2+ absorption in biotite, chlorite and amphiboles.",
+  "que_no_distingue": "Which ferrous silicate it is; moist soils and dry vegetation also raise it.",
+  "lectura": "High: biotite, chlorite or ferrous amphiboles."
+ },
+ "hidroxilos": {
+  "nombre": "Hydroxyls and carbonates",
+  "familia": "Hydroxyls and carbonates (Al-OH, Mg-OH, CO3)",
+  "que_mide": "Absorption between 2.1 and 2.4 µm that falls in B12 (S2) / B7 (OLI) / band 6 (ASTER): clays, micas, alunite, chlorite, epidote, carbonates, gypsum.",
+  "que_no_distingue": "NONE of those minerals from one another in Sentinel-2 and Landsat (tested: kaolinite/dickite M=0.53, kaolinite/montmorillonite M=0.98, calcite/dolomite M=0.46). With ASTER, use the Al-OH and Mg-OH indices, which do separate them by groups.",
+  "lectura": "High: minerals with hydroxyl or carbonate (argillic, phyllic or propylitic alteration, carbonates, gypsum)."
+ },
+ "hidroxilos_nir": {
+  "nombre": "Clays and alteration silicates (NIR variant)",
+  "familia": "Hydroxyls and carbonates (Al-OH, Mg-OH, CO3)",
+  "que_mide": "NIR/SWIR2: same as 'hydroxyls' but with NIR in the numerator; it also enhances bright soils.",
+  "que_no_distingue": "The same as 'hydroxyls'; in addition, vegetation drives it up (apply the mask).",
+  "lectura": "High: clays and alteration silicates, and bright soils."
+ },
+ "aloh_contenido": {
+  "nombre": "Al-OH: sericite, muscovite, illite, smectite",
+  "familia": "Al-OH (white micas, clays, alunite)",
+  "que_mide": "Relative depth of the 2.20 µm Al-OH absorption (band 6) with respect to its shoulders (bands 5 and 7): phyllic alteration and clays.",
+  "que_no_distingue": "Muscovite versus illite or smectite; mixtures with kaolinite.",
+  "lectura": "High: white micas and Al-OH clays (phyllic alteration, sericitisation)."
+ },
+ "aloh_composicion": {
+  "nombre": "White mica composition (Al-OH position)",
+  "familia": "Al-OH (white micas, clays, alunite)",
+  "que_mide": "Shifts with the position of the Al-OH absorption: low = Al-rich (paragonite, Al-rich muscovite, well-ordered kaolinite); high = Al-poor (phengite).",
+  "que_no_distingue": "It is indicative; it is only valid where there is Al-OH content (masked where the content is low).",
+  "lectura": "Blue: Al-rich white micas; red: phengitic. Lateral changes may mark alteration zoning."
+ },
+ "argilica_avanzada": {
+  "nombre": "Alunite, kaolinite, pyrophyllite (advanced argillic)",
+  "familia": "Al-OH (white micas, clays, alunite)",
+  "que_mide": "Absorption around 2.17 µm (band 5) with respect to 1.65 and 2.21 µm (bands 4 and 6).",
+  "que_no_distingue": "Alunite versus kaolinite or pyrophyllite; kaolinitic laterites also raise it.",
+  "lectura": "High: advanced argillic alteration (high-sulphidation epithermal systems) or kaolinisation."
+ },
+ "caolin": {
+  "nombre": "Kaolinite group",
+  "familia": "Al-OH (white micas, clays, alunite)",
+  "que_mide": "Kaolinite doublet (2.165 and 2.205 µm): more absorption in band 5 than in band 6.",
+  "que_no_distingue": "Kaolinite versus dickite, halloysite or pyrophyllite.",
+  "lectura": "High: kaolinite (argillic alteration, weathering, laterites)."
+ },
+ "laterita_alteracion": {
+  "nombre": "Laterite and alteration (1.65 / 2.17 µm)",
+  "familia": "Al-OH (white micas, clays, alunite)",
+  "que_mide": "Brightness at 1.65 µm against the 2.17 µm absorption (kaolinite, gibbsite, alunite).",
+  "que_no_distingue": "Lateritic duricrust versus argillic hydrothermal alteration: interpret with the context (relief, Fe3+).",
+  "lectura": "High: laterites and altered zones with Al-OH clays."
+ },
+ "mgoh_contenido": {
+  "nombre": "Mg-OH and carbonates",
+  "familia": "Mg-OH and carbonates (chlorite, epidote, amphiboles, calcite, dolomite)",
+  "que_mide": "2.30–2.35 µm absorption (bands 7 and 8) with respect to its shoulders (6 and 9): chlorite, epidote, amphiboles, talc, serpentine, calcite, dolomite.",
+  "que_no_distingue": "Chlorite versus epidote, amphibole or carbonate.",
+  "lectura": "High: propylitic alteration, altered mafic and ultramafic rocks, carbonates."
+ },
+ "propilitica": {
+  "nombre": "Carbonates, chlorite and epidote (RBD8)",
+  "familia": "Mg-OH and carbonates (chlorite, epidote, amphiboles, calcite, dolomite)",
+  "que_mide": "Relative depth of the 2.33 µm absorption (band 8) with respect to bands 7 and 9.",
+  "que_no_distingue": "Calcite versus chlorite or epidote.",
+  "lectura": "High: propylitic alteration and carbonates."
+ },
+ "mgoh_composicion": {
+  "nombre": "Mg-OH and carbonate composition",
+  "familia": "Mg-OH and carbonates (chlorite, epidote, amphiboles, calcite, dolomite)",
+  "que_mide": "Position of the 2.30–2.35 µm absorption (indicative): low towards dolomite, magnesite and chlorite; high towards calcite, epidote and amphibole.",
+  "que_no_distingue": "It is indicative; it is only valid where there is Mg-OH content (masked where the content is low).",
+  "lectura": "Blue: dolomite, magnesite, chlorite; red: calcite, epidote, amphibole."
+ },
+ "cuarzo_tir": {
+  "nombre": "Quartz (QI index, thermal)",
+  "familia": "Silica and quartz (thermal, 90 m)",
+  "que_mide": "Quartz reststrahlen band: high emissivity at 8.6 µm (band 11) against 8.3 and 9.1 µm (bands 10 and 12).",
+  "que_no_distingue": "Vein quartz, quartzite, quartz sands and hydrothermal silica from one another; feldspars lower it.",
+  "lectura": "High: quartz-rich rocks and soils (quartzites, sands, silicification)."
+ },
+ "silice_tir": {
+  "nombre": "Silica content (thermal)",
+  "familia": "Silica and quartz (thermal, 90 m)",
+  "que_mide": "Contrast between 10.6 µm (band 13) and 8.3 µm (band 10), where silica-rich silicates have lower emissivity.",
+  "que_no_distingue": "Free silica (quartz) versus felsic silicates (feldspars, micas).",
+  "lectura": "High: felsic and siliceous rocks; low: mafic rocks."
+ },
+ "carbonatos_tir": {
+  "nombre": "Carbonates (CI index, thermal)",
+  "familia": "Carbonates (thermal, 90 m)",
+  "que_mide": "Low emissivity of calcite and dolomite around 11.3 µm (band 14) against 10.6 µm (band 13).",
+  "que_no_distingue": "Calcite versus dolomite; some mafic rocks also raise it.",
+  "lectura": "High: limestones, dolostones, marbles and carbonatisation."
+ },
+ "mafico_tir": {
+  "nombre": "Mafic rocks (MI index, thermal)",
+  "familia": "Mafic and ultramafic rocks (thermal, 90 m)",
+  "que_mide": "Shape of the emissivity between 9.1 and 11.3 µm (bands 12 to 14) of pyroxenes, olivine and amphiboles.",
+  "que_no_distingue": "Mafic versus ultramafic; carbonates distort it.",
+  "lectura": "High: mafic and ultramafic rocks (basalts, gabbros, greenstone belts)."
+ },
+ "crosta_fe": {
+  "nombre": "Iron oxides by directed PCA (Crósta)",
+  "familia": "Fe3+ (ferric oxides and hydroxides)",
+  "que_mide": "The principal component that opposes the red band (where Fe3+ reflects) to the blue or green band (where it absorbs), computed only with the pixels of the area. It isolates iron oxide from overall brightness better than a ratio.",
+  "que_no_distingue": "Gossan versus laterite; it is relative to the area (it changes if the area changes).",
+  "lectura": "High: iron oxides."
+ },
+ "crosta_oh": {
+  "nombre": "Hydroxyls by directed PCA (Crósta)",
+  "familia": "Hydroxyls and carbonates (Al-OH, Mg-OH, CO3)",
+  "que_mide": "The principal component that opposes SWIR1 (where clays and micas reflect) to SWIR2 (where they absorb), computed only with the pixels of the area.",
+  "que_no_distingue": "The same minerals as 'hydroxyls' from one another; it is relative to the area.",
+  "lectura": "High: minerals with hydroxyl or carbonate."
+ },
+ "crosta_fh": {
+  "nombre": "Iron oxides + hydroxyls together (F+H image)",
+  "familia": "Alteration (iron oxides + hydroxyls)",
+  "que_mide": "Sum of the two previous components in robust z units: it is high only where iron oxides and hydroxyl-bearing minerals coincide, the typical signature of altered and oxidised zones (gossan over argillic or phyllic alteration).",
+  "que_no_distingue": "Hydrothermal alteration versus clayey and ferruginous laterites; it is relative to the area.",
+  "lectura": "High: coincidence of iron oxides and hydroxyls (priority alteration target)."
+ },
+ "rgb_sabins_arcilla_fe": {
+  "nombre": "Clay and iron oxides",
+  "lectura": "Red = Fe3+ with low SWIR reflectance; green = oxides; blue = hydroxyls/carbonates."
+ },
+ "rgb_carbonato_hidroxilo": {
+  "nombre": "Carbonate and hydroxyl absorption",
+  "lectura": "Areas with hydroxyls or carbonates (absorbing in SWIR2) lose red and appear blue-green."
+ },
+ "rgb_oxidos_sulfatos": {
+  "nombre": "Iron oxides and sulphates",
+  "lectura": "Iron oxides (high red, low blue) appear in orange and greenish tones against the background."
+ },
+ "rgb_estructuras": {
+  "nombre": "Structures",
+  "lectura": "Enhances relief, fractures and lithological contacts."
+ },
+ "rgb_carbonato_silicico": {
+  "nombre": "Carbonate versus siliceous",
+  "lectura": "Separates carbonate rocks from siliceous ones by their relative brightness in SWIR and NIR."
+ },
+ "rgb_aster_alteracion": {
+  "nombre": "Alteration: Al-OH · Mg-OH · Fe3+",
+  "lectura": "Red = Al-OH (phyllic, argillic); green = Mg-OH and carbonates (propylitic, mafic rocks); blue = ferric oxides. Mixed tones indicate associations (yellow = Al-OH + Mg-OH)."
+ },
+ "rgb_aster_rbd": {
+  "nombre": "Advanced argillic · phyllic · propylitic",
+  "lectura": "Red = alunite, kaolinite, pyrophyllite; green = sericite, muscovite, illite; blue = carbonates, chlorite, epidote. Useful to see the zoning of an alteration system."
+ },
+ "rgb_aster_swir": {
+  "nombre": "SWIR 4 · 6 · 8",
+  "lectura": "Magenta = absorption at 2.20 µm (Al-OH clays and micas); yellow = absorption at 2.33 µm (carbonates, chlorite, epidote)."
+ },
+ "rgb_aster_tir": {
+  "nombre": "Thermal: quartz · carbonates · mafic rocks",
+  "lectura": "Red = quartz; green = carbonates; blue = mafic rocks (90 m)."
+ },
+ "obj_alteracion": {
+  "nombre": "Hydrothermal alteration (clays and iron oxides)",
+  "que_no_distingue": "Hydrothermal alteration versus weathering (laterites, clayey red soils); with Sentinel-2 or Landsat, not the type of alteration either (phyllic, argillic).",
+  "lectura": "Mean of the anomalies (robust z) of its indices in the area: high where several rise together.",
+  "que_busca": "Where hydroxyl anomalies (clays, micas, carbonates) and iron oxide anomalies coincide: the surface footprint of oxidised hydrothermal alteration. It is the idea of the F+H image of Loughlin (1991), done with ratios."
+ },
+ "obj_gossan": {
+  "nombre": "Gossan and oxidised sulphides",
+  "que_no_distingue": "Gossan versus lateritic duricrust, red sandstones or ferruginous sands.",
+  "lectura": "Mean of the anomalies (robust z) of its indices: high where ferric iron is anomalous in all three measures.",
+  "que_busca": "Iron oxides and hydroxides with the SWIR/visible contrast of gossans (iron caps over oxidised sulphides)."
+ },
+ "obj_mafico": {
+  "nombre": "Mafic rocks and carbonatisation (Fe2+ and Mg-OH)",
+  "que_no_distingue": "Fresh mafic rock versus chloritic or propylitic alteration; chlorite versus epidote, amphibole or carbonate.",
+  "lectura": "Mean of the anomalies (robust z) of its indices. It needs ASTER: with Sentinel-2 or Landsat only ferrous iron is left, which is already an index.",
+  "que_busca": "Ferrous silicates together with Mg-OH and carbonates (chlorite, epidote, amphibole, calcite) and, in the thermal range, mafic rocks: mafic and ultramafic rocks or their propylitic and carbonate alteration."
+ },
+ "obj_silice": {
+  "nombre": "Silica and silicification (ASTER thermal)",
+  "que_no_distingue": "Hydrothermal silica versus quartzites, sandstones or aeolian sands; 90 m resolution.",
+  "lectura": "Mean of the anomalies (robust z) of the two thermal indices (90 m).",
+  "que_busca": "Quartz and free silica in the thermal infrared: hydrothermal quartz and silicified zones (vuggy silica of epithermal systems), also quartzites and quartz sands."
+ },
+ "obj_argilica": {
+  "nombre": "Advanced argillic (alunite, kaolinite, pyrophyllite; ASTER)",
+  "que_no_distingue": "Alunite versus kaolinite or pyrophyllite; hydrothermal argillic versus kaolinitic laterites.",
+  "lectura": "Mean of the anomalies (robust z) of the two ASTER SWIR indices (2000-2008).",
+  "que_busca": "Al-OH absorptions of advanced argillic alteration (alunite, kaolinite, dickite, pyrophyllite), that of high-sulphidation epithermal deposits and porphyry lithocaps."
+ },
+ "_estilos": {
+  "fe3": "Ferric oxides: oranges",
+  "fe2": "Ferrous silicates: greens",
+  "oh": "Hydroxyls and carbonates: blues",
+  "aloh": "Al-OH: violets",
+  "mgoh": "Mg-OH and carbonates: teal",
+  "sio2": "Silica: pink-purple",
+  "co3": "Carbonates (thermal): bluish green",
+  "mafico": "Mafic rocks: greys",
+  "composicion": "Composition: blue-red diverging"
+ }
+}

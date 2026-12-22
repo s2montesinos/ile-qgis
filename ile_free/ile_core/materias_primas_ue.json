@@ -1,0 +1,725 @@
+{
+ "fuente": "Reglamento (UE) 2024/1252 del Parlamento Europeo y del Consejo, de 11 de abril de 2024, por el que se establece un marco para garantizar un suministro seguro y sostenible de materias primas fundamentales (Reglamento de Materias Primas Fundamentales); anexo I, sección 1 (estratégicas) y anexo II, sección 1 (fundamentales). DO L, 2024/1252, 3.5.2024.",
+ "fuente_en": "Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex I section 1 (strategic) and Annex II section 1 (critical). OJ L, 2024/1252, 3.5.2024.",
+ "celex": "32024R1252",
+ "eli": "http://data.europa.eu/eli/reg/2024/1252/oj",
+ "version_comprobada": "02024R1252-20240503 (única consolidada; anexos I y II iguales al original)",
+ "propuestas_no_en_vigor": [
+  "52025PC0946",
+  "52026PC0590"
+ ],
+ "comprobado": "2026-11-13",
+ "reutilizacion": "Textos de la UE: reutilizables citando la fuente (Decisión 2011/833/UE de la Comisión).",
+ "nota": "La correspondencia con los indicios del USGS MRDS es de ILE, no del Reglamento: «directa» si el MRDS nombra la materia; «indirecta» si nombra su mena o su materia de partida, o no distingue la calidad que pide el Reglamento (se marca como posible). Generado por fuentes_ue/generar_materias_ue.py.",
+ "estrategicas": [
+  {
+   "letra": "a",
+   "es": "bauxita/alúmina/aluminio",
+   "en": "bauxite/alumina/aluminium",
+   "usgs_codigos": [
+    "AL",
+    "AL_C"
+   ],
+   "usgs_nombres": [
+    "Aluminum"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "b",
+   "es": "bismuto",
+   "en": "bismuth",
+   "usgs_codigos": [
+    "BI"
+   ],
+   "usgs_nombres": [
+    "Bismuth"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "c",
+   "es": "boro (calidad de metalurgia)",
+   "en": "boron — metallurgy grade",
+   "usgs_codigos": [
+    "B"
+   ],
+   "usgs_nombres": [
+    "Boron-Borates"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no distingue la calidad metalúrgica"
+  },
+  {
+   "letra": "d",
+   "es": "cobalto",
+   "en": "cobalt",
+   "usgs_codigos": [
+    "CO"
+   ],
+   "usgs_nombres": [
+    "Cobalt"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "e",
+   "es": "cobre",
+   "en": "copper",
+   "usgs_codigos": [
+    "CU"
+   ],
+   "usgs_nombres": [
+    "Copper"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "f",
+   "es": "galio",
+   "en": "gallium",
+   "usgs_codigos": [
+    "GA"
+   ],
+   "usgs_nombres": [
+    "Gallium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "g",
+   "es": "germanio",
+   "en": "germanium",
+   "usgs_codigos": [
+    "GE"
+   ],
+   "usgs_nombres": [
+    "Germanium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "h",
+   "es": "litio (calidad de batería)",
+   "en": "lithium — battery grade",
+   "usgs_codigos": [
+    "LI"
+   ],
+   "usgs_nombres": [
+    "Lithium"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no distingue la calidad de batería"
+  },
+  {
+   "letra": "i",
+   "es": "metal de magnesio",
+   "en": "magnesium metal",
+   "usgs_codigos": [
+    "MG",
+    "MG_C"
+   ],
+   "usgs_nombres": [
+    "Magnesite",
+    "Magnesium Compounds"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da la magnesita y los compuestos de magnesio, que son su mena"
+  },
+  {
+   "letra": "j",
+   "es": "manganeso (calidad de batería)",
+   "en": "manganese — battery grade",
+   "usgs_codigos": [
+    "MN"
+   ],
+   "usgs_nombres": [
+    "Manganese"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no distingue la calidad de batería"
+  },
+  {
+   "letra": "k",
+   "es": "grafito (calidad de batería)",
+   "en": "graphite — battery grade",
+   "usgs_codigos": [
+    "GRF"
+   ],
+   "usgs_nombres": [
+    "Graphite"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no distingue la calidad de batería"
+  },
+  {
+   "letra": "l",
+   "es": "níquel (calidad de batería)",
+   "en": "nickel — battery grade",
+   "usgs_codigos": [
+    "NI"
+   ],
+   "usgs_nombres": [
+    "Nickel"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no distingue la calidad de batería"
+  },
+  {
+   "letra": "m",
+   "es": "metales del grupo del platino",
+   "en": "platinum group metals",
+   "usgs_codigos": [
+    "PGE",
+    "PGE_PT",
+    "PGE_PD",
+    "PGE_IR",
+    "PGE_OS",
+    "PGE_RH",
+    "PGE_RU"
+   ],
+   "usgs_nombres": [
+    "Iridium",
+    "Osmium",
+    "PGE",
+    "Palladium",
+    "Platinum",
+    "Rhodium",
+    "Ruthenium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "n",
+   "es": "tierras raras para imanes permanentes (Nd, Pr, Tb, Dy, Gd, Sm y Ce)",
+   "en": "rare earth elements for permanent magnets (Nd, Pr, Tb, Dy, Gd, Sm, and Ce)",
+   "usgs_codigos": [
+    "REE",
+    "REE_CE"
+   ],
+   "usgs_nombres": [
+    "Cerium",
+    "REE"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no dice qué tierras raras lleva cada indicio"
+  },
+  {
+   "letra": "o",
+   "es": "silicio metálico",
+   "en": "silicon metal",
+   "usgs_codigos": [
+    "SIL",
+    "QTZ"
+   ],
+   "usgs_nombres": [
+    "Quartz",
+    "Silica"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da sílice y cuarzo, materia de partida del silicio metálico"
+  },
+  {
+   "letra": "p",
+   "es": "metal de titanio",
+   "en": "titanium metal",
+   "usgs_codigos": [
+    "TI",
+    "TI_M",
+    "TI_HM"
+   ],
+   "usgs_nombres": [
+    "Titanium",
+    "Titanium-Heavy Minerals"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da el titanio y sus minerales pesados, mena del metal"
+  },
+  {
+   "letra": "q",
+   "es": "wolframio",
+   "en": "tungsten",
+   "usgs_codigos": [
+    "W"
+   ],
+   "usgs_nombres": [
+    "Tungsten"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  }
+ ],
+ "fundamentales": [
+  {
+   "letra": "a",
+   "es": "antimonio",
+   "en": "antimony",
+   "usgs_codigos": [
+    "SB"
+   ],
+   "usgs_nombres": [
+    "Antimony"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "b",
+   "es": "arsénico",
+   "en": "arsenic",
+   "usgs_codigos": [
+    "AS"
+   ],
+   "usgs_nombres": [
+    "Arsenic"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "c",
+   "es": "bauxita/alúmina/aluminio",
+   "en": "bauxite/alumina/aluminium",
+   "usgs_codigos": [
+    "AL",
+    "AL_C"
+   ],
+   "usgs_nombres": [
+    "Aluminum"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "d",
+   "es": "barita",
+   "en": "baryte",
+   "usgs_codigos": [
+    "BA"
+   ],
+   "usgs_nombres": [
+    "Barium-Barite"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "e",
+   "es": "berilio",
+   "en": "beryllium",
+   "usgs_codigos": [
+    "BE"
+   ],
+   "usgs_nombres": [
+    "Beryllium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "f",
+   "es": "bismuto",
+   "en": "bismuth",
+   "usgs_codigos": [
+    "BI"
+   ],
+   "usgs_nombres": [
+    "Bismuth"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "g",
+   "es": "boro",
+   "en": "boron",
+   "usgs_codigos": [
+    "B"
+   ],
+   "usgs_nombres": [
+    "Boron-Borates"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "h",
+   "es": "cobalto",
+   "en": "cobalt",
+   "usgs_codigos": [
+    "CO"
+   ],
+   "usgs_nombres": [
+    "Cobalt"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "i",
+   "es": "carbón de coque",
+   "en": "coking coal",
+   "usgs_codigos": [],
+   "usgs_nombres": [],
+   "equivalencia": "sin equivalencia",
+   "nota": "el MRDS no distingue el carbón coquizable"
+  },
+  {
+   "letra": "j",
+   "es": "cobre",
+   "en": "copper",
+   "usgs_codigos": [
+    "CU"
+   ],
+   "usgs_nombres": [
+    "Copper"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "k",
+   "es": "feldespato",
+   "en": "feldspar",
+   "usgs_codigos": [
+    "FLD"
+   ],
+   "usgs_nombres": [
+    "Feldspar"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "l",
+   "es": "fluorita",
+   "en": "fluorspar",
+   "usgs_codigos": [
+    "F"
+   ],
+   "usgs_nombres": [
+    "Fluorine-Fluorite"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "m",
+   "es": "galio",
+   "en": "gallium",
+   "usgs_codigos": [
+    "GA"
+   ],
+   "usgs_nombres": [
+    "Gallium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "n",
+   "es": "germanio",
+   "en": "germanium",
+   "usgs_codigos": [
+    "GE"
+   ],
+   "usgs_nombres": [
+    "Germanium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "o",
+   "es": "hafnio",
+   "en": "hafnium",
+   "usgs_codigos": [
+    "HF",
+    "ZR"
+   ],
+   "usgs_nombres": [
+    "Hafnium",
+    "Zirconium"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el hafnio se obtiene del circón: los indicios de circonio cuentan como posibles"
+  },
+  {
+   "letra": "p",
+   "es": "helio",
+   "en": "helium",
+   "usgs_codigos": [
+    "HE"
+   ],
+   "usgs_nombres": [
+    "Helium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "q",
+   "es": "tierras raras pesadas",
+   "en": "heavy rare earth elements",
+   "usgs_codigos": [
+    "REE",
+    "REE_Y"
+   ],
+   "usgs_nombres": [
+    "REE",
+    "Yttrium"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS suele dar «REE» sin separar pesadas y ligeras"
+  },
+  {
+   "letra": "r",
+   "es": "tierras raras ligeras",
+   "en": "light rare earth elements",
+   "usgs_codigos": [
+    "REE",
+    "REE_CE"
+   ],
+   "usgs_nombres": [
+    "Cerium",
+    "REE"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS suele dar «REE» sin separar pesadas y ligeras"
+  },
+  {
+   "letra": "s",
+   "es": "litio",
+   "en": "lithium",
+   "usgs_codigos": [
+    "LI"
+   ],
+   "usgs_nombres": [
+    "Lithium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "t",
+   "es": "magnesio",
+   "en": "magnesium",
+   "usgs_codigos": [
+    "MG",
+    "MG_C"
+   ],
+   "usgs_nombres": [
+    "Magnesite",
+    "Magnesium Compounds"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da la magnesita y los compuestos de magnesio, que son su mena"
+  },
+  {
+   "letra": "u",
+   "es": "manganeso",
+   "en": "manganese",
+   "usgs_codigos": [
+    "MN"
+   ],
+   "usgs_nombres": [
+    "Manganese"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "v",
+   "es": "grafito",
+   "en": "graphite",
+   "usgs_codigos": [
+    "GRF"
+   ],
+   "usgs_nombres": [
+    "Graphite"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "w",
+   "es": "níquel (calidad de batería)",
+   "en": "nickel — battery grade",
+   "usgs_codigos": [
+    "NI"
+   ],
+   "usgs_nombres": [
+    "Nickel"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS no distingue la calidad de batería"
+  },
+  {
+   "letra": "x",
+   "es": "niobio",
+   "en": "niobium",
+   "usgs_codigos": [
+    "NB"
+   ],
+   "usgs_nombres": [
+    "Niobium (Columbium)"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "y",
+   "es": "fosforita",
+   "en": "phosphate rock",
+   "usgs_codigos": [
+    "P"
+   ],
+   "usgs_nombres": [
+    "Phosphorus-Phosphates"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "z",
+   "es": "fósforo",
+   "en": "phosphorus",
+   "usgs_codigos": [
+    "P"
+   ],
+   "usgs_nombres": [
+    "Phosphorus-Phosphates"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da los fosfatos, materia de partida del fósforo"
+  },
+  {
+   "letra": "aa",
+   "es": "metales del grupo del platino",
+   "en": "platinum group metals",
+   "usgs_codigos": [
+    "PGE",
+    "PGE_PT",
+    "PGE_PD",
+    "PGE_IR",
+    "PGE_OS",
+    "PGE_RH",
+    "PGE_RU"
+   ],
+   "usgs_nombres": [
+    "Iridium",
+    "Osmium",
+    "PGE",
+    "Palladium",
+    "Platinum",
+    "Rhodium",
+    "Ruthenium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "ab",
+   "es": "escandio",
+   "en": "scandium",
+   "usgs_codigos": [
+    "SC"
+   ],
+   "usgs_nombres": [
+    "Scandium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "ac",
+   "es": "silicio metálico",
+   "en": "silicon metal",
+   "usgs_codigos": [
+    "SIL",
+    "QTZ"
+   ],
+   "usgs_nombres": [
+    "Quartz",
+    "Silica"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da sílice y cuarzo, materia de partida del silicio metálico"
+  },
+  {
+   "letra": "ad",
+   "es": "estroncio",
+   "en": "strontium",
+   "usgs_codigos": [
+    "SR"
+   ],
+   "usgs_nombres": [
+    "Strontium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "ae",
+   "es": "tántalo",
+   "en": "tantalum",
+   "usgs_codigos": [
+    "TA"
+   ],
+   "usgs_nombres": [
+    "Tantalum"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "af",
+   "es": "metal de titanio",
+   "en": "titanium metal",
+   "usgs_codigos": [
+    "TI",
+    "TI_M",
+    "TI_HM"
+   ],
+   "usgs_nombres": [
+    "Titanium",
+    "Titanium-Heavy Minerals"
+   ],
+   "equivalencia": "indirecta",
+   "nota": "el MRDS da el titanio y sus minerales pesados, mena del metal"
+  },
+  {
+   "letra": "ag",
+   "es": "wolframio",
+   "en": "tungsten",
+   "usgs_codigos": [
+    "W"
+   ],
+   "usgs_nombres": [
+    "Tungsten"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  },
+  {
+   "letra": "ah",
+   "es": "vanadio",
+   "en": "vanadium",
+   "usgs_codigos": [
+    "V"
+   ],
+   "usgs_nombres": [
+    "Vanadium"
+   ],
+   "equivalencia": "directa",
+   "nota": ""
+  }
+ ]
+}

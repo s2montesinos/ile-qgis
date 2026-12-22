@@ -1,0 +1,887 @@
+{
+ "version": "2.1",
+ "fecha": "2026-11-03",
+ "origen": "Depurado de ILE_Resumen.xlsx (NAS 2026_ILE) + análisis de separabilidad con USGS splib07b (v1, 29-10-2026). v2: ASTER (VNIR, SWIR y térmico), ACP dirigido de Crósta, lectura e interpretación por índice y estilo por familia. Expresiones con la numeración de bandas de cada sensor ('8A' de Sentinel-2 y '3N' de ASTER incluidos). Landsat 4-5/7 (TM/ETM+): las bandas originales de Sabins y Loughlin.",
+ "notas": [
+  "Un índice multiespectral mide una FAMILIA de absorciones, no un mineral. 'que_no_distingue' se muestra al usuario.",
+  "Cocientes simples a/b. Para mapas comparables entre escenas, usar siempre la misma expresión y la reflectancia corregida (offset BOA aplicado).",
+  "ASTER: VNIR y SWIR en reflectancia TOA (sin corrección atmosférica); el SWIR solo existe de 2000 a abril de 2008 (Planetary Computer guarda 2000-2006, todo con SWIR). El térmico (bandas 10-14, 90 m) va en radiancia: sus índices son cocientes (Ninomiya et al., 2005).",
+  "escala 'cantidad': valores altos = más del mineral o familia (estilo de anomalías). escala 'composicion': posición de la absorción, solo tiene sentido donde hay suficiente contenido (se enmascara con 'mascara_por').",
+  "nivel 'free' = ILE Free (plugin público). nivel 'pro' = solo ILE Pro."
+ ],
+ "estilos": {
+  "fe3": "Óxidos férricos: naranjas",
+  "fe2": "Silicatos ferrosos: verdes",
+  "oh": "Hidroxilos y carbonatos: azules",
+  "aloh": "Al-OH: violetas",
+  "mgoh": "Mg-OH y carbonatos: verde azulado",
+  "sio2": "Sílice: rosa-púrpura",
+  "co3": "Carbonatos (térmico): azul verdoso",
+  "mafico": "Máficas: grises",
+  "composicion": "Composición: divergente azul-rojo"
+ },
+ "indices": [
+  {
+   "id": "fe3_ct",
+   "familia": "Fe3+ (óxidos e hidróxidos férricos)",
+   "nombre": "Óxidos e hidróxidos de hierro",
+   "estilo": "fe3",
+   "escala": "cantidad",
+   "que_mide": "Pendiente rojo/azul por transferencia de carga del Fe3+ (hematites, goethita, jarosita, limonita).",
+   "que_no_distingue": "Gossan frente a laterita o suelo rojo; hematites frente a goethita.",
+   "lectura": "Alto: superficies con óxidos e hidróxidos de hierro (tonos rojos y ocres).",
+   "expresion": {
+    "sentinel2": "4/2",
+    "landsat_oli": "4/2",
+    "landsat_tm": "3/1"
+   },
+   "referencia": "Sabins (1999)",
+   "nivel": "free"
+  },
+  {
+   "id": "fe3_ferrico",
+   "familia": "Fe3+ (óxidos e hidróxidos férricos)",
+   "nombre": "Hierro férrico",
+   "estilo": "fe3",
+   "escala": "cantidad",
+   "que_mide": "Pendiente rojo/verde del Fe3+. En Sentinel-2 y Landsat, muy correlacionado con el anterior; en ASTER (sin azul) es el índice férrico del visible.",
+   "que_no_distingue": "Gossan frente a laterita o suelo rojo; hematites frente a goethita.",
+   "lectura": "Alto: hierro férrico en superficie.",
+   "expresion": {
+    "sentinel2": "4/3",
+    "landsat_oli": "4/3",
+    "landsat_tm": "3/2",
+    "aster": "2/1"
+   },
+   "referencia": "van der Meer et al. (2012); ASTER: Kalinowski y Oliver (2004)",
+   "nivel": "free"
+  },
+  {
+   "id": "fe3_swir",
+   "familia": "Fe3+ (óxidos e hidróxidos férricos)",
+   "nombre": "Óxidos férricos (SWIR/NIR)",
+   "estilo": "fe3",
+   "escala": "cantidad",
+   "que_mide": "Contraste SWIR1/NIR: alto en óxidos de Fe y suelos desnudos, bajo en vegetación.",
+   "que_no_distingue": "Óxidos frente a suelo seco claro; muy sensible a la vegetación (aplicar máscara).",
+   "lectura": "Alto: óxidos férricos y suelo desnudo seco; bajo: vegetación.",
+   "expresion": {
+    "sentinel2": "11/8",
+    "landsat_oli": "6/5",
+    "landsat_tm": "5/4",
+    "aster": "4/3N"
+   },
+   "referencia": "van der Meer et al. (2014); ASTER: Kalinowski y Oliver (2004)",
+   "nivel": "free"
+  },
+  {
+   "id": "gossan",
+   "familia": "Fe3+ (óxidos e hidróxidos férricos)",
+   "nombre": "Gossan",
+   "estilo": "fe3",
+   "escala": "cantidad",
+   "que_mide": "SWIR1/rojo: superficies oxidadas y brillantes en SWIR.",
+   "que_no_distingue": "Gossan frente a costras lateríticas o arenas rojas.",
+   "lectura": "Alto: superficies oxidadas brillantes en el SWIR (gossan, monteras de oxidación).",
+   "expresion": {
+    "sentinel2": "11/4",
+    "landsat_oli": "6/4",
+    "landsat_tm": "5/3",
+    "aster": "4/2"
+   },
+   "referencia": "van der Meer et al. (2012); ASTER: Kalinowski y Oliver (2004)",
+   "nivel": "free",
+   "nota": "En ILE_Resumen.xlsx figuraba TM 7/3 y OLI 7/4 (SWIR2) frente a ASTER 4/2 y S2 11/4 (SWIR1). Se unifica a SWIR1 (OLI 6/4), coherente con la referencia ASTER."
+  },
+  {
+   "id": "fe2",
+   "familia": "Fe2+ (silicatos ferrosos)",
+   "nombre": "Hierro ferroso",
+   "estilo": "fe2",
+   "escala": "cantidad",
+   "que_mide": "Absorción ancha del Fe2+ hacia 1 µm (anfíboles, piroxenos, clorita Fe, biotita) + pendiente visible.",
+   "que_no_distingue": "Qué silicato ferroso es; rocas máficas frente a alteración clorítica.",
+   "lectura": "Alto: rocas y alteraciones con silicatos ferrosos (máficas, cloritización).",
+   "expresion": {
+    "sentinel2": "12/8 + 3/4",
+    "landsat_oli": "7/5 + 3/4",
+    "landsat_tm": "7/4 + 2/3",
+    "aster": "5/3N + 1/2"
+   },
+   "referencia": "van der Meer et al. (2014); ASTER: Kalinowski y Oliver (2004)",
+   "nivel": "free"
+  },
+  {
+   "id": "fe2_silicatos",
+   "familia": "Fe2+ (silicatos ferrosos)",
+   "nombre": "Silicatos ferrosos (SWIR)",
+   "estilo": "fe2",
+   "escala": "cantidad",
+   "que_mide": "Caída de la reflectancia hacia 1,65 µm (banda 4) por la cola de la absorción ancha del Fe2+ en biotita, clorita y anfíboles.",
+   "que_no_distingue": "Qué silicato ferroso es; los suelos húmedos y la vegetación seca también lo suben.",
+   "lectura": "Alto: biotita, clorita o anfíboles ferrosos.",
+   "expresion": {
+    "aster": "5/4"
+   },
+   "referencia": "Kalinowski y Oliver (2004); Cudahy (2012)",
+   "nivel": "free"
+  },
+  {
+   "id": "hidroxilos",
+   "familia": "Hidroxilos y carbonatos (Al-OH, Mg-OH, CO3)",
+   "nombre": "Hidroxilos y carbonatos",
+   "estilo": "oh",
+   "escala": "cantidad",
+   "que_mide": "Absorción entre 2,1 y 2,4 µm que cae en B12 (S2) / B7 (OLI) / banda 6 (ASTER): arcillas, micas, alunita, clorita, epidota, carbonatos, yeso.",
+   "que_no_distingue": "NINGUNO de esos minerales entre sí en Sentinel-2 y Landsat (comprobado: caolinita/dickita M=0,53, caolinita/montmorillonita M=0,98, calcita/dolomita M=0,46). En ASTER, usar los índices Al-OH y Mg-OH, que sí los separan por grupos.",
+   "lectura": "Alto: minerales con hidroxilo o carbonato (alteración argílica, fílica o propilítica, carbonatos, yeso).",
+   "expresion": {
+    "sentinel2": "11/12",
+    "landsat_oli": "6/7",
+    "landsat_tm": "5/7",
+    "aster": "4/6"
+   },
+   "referencia": "Sabins (1999); van der Meer et al. (2014)",
+   "nivel": "free"
+  },
+  {
+   "id": "hidroxilos_nir",
+   "familia": "Hidroxilos y carbonatos (Al-OH, Mg-OH, CO3)",
+   "nombre": "Arcillas y silicatos de alteración (variante NIR)",
+   "estilo": "oh",
+   "escala": "cantidad",
+   "que_mide": "NIR/SWIR2: igual que 'hidroxilos' pero con NIR en el numerador; realza también suelos claros.",
+   "que_no_distingue": "Lo mismo que 'hidroxilos'; además, la vegetación lo dispara (aplicar máscara).",
+   "lectura": "Alto: arcillas y silicatos de alteración, y suelos claros.",
+   "expresion": {
+    "sentinel2": "8/12",
+    "landsat_oli": "5/7",
+    "landsat_tm": "4/7",
+    "aster": "3N/6"
+   },
+   "referencia": "Moradi et al. (2017); Sabins (1999)",
+   "nivel": "free"
+  },
+  {
+   "id": "aloh_contenido",
+   "familia": "Al-OH (micas blancas, arcillas, alunita)",
+   "nombre": "Al-OH: sericita, moscovita, illita, esmectita",
+   "estilo": "aloh",
+   "escala": "cantidad",
+   "que_mide": "Profundidad relativa de la absorción Al-OH de 2,20 µm (banda 6) respecto a sus hombros (bandas 5 y 7): alteración fílica y arcillas.",
+   "que_no_distingue": "Moscovita frente a illita o esmectita; mezclas con caolinita.",
+   "lectura": "Alto: micas blancas y arcillas Al-OH (alteración fílica, sericitización).",
+   "expresion": {
+    "aster": "(5+7)/6"
+   },
+   "referencia": "Rowan y Mars (2003); Cudahy (2012)",
+   "nivel": "free"
+  },
+  {
+   "id": "aloh_composicion",
+   "familia": "Al-OH (micas blancas, arcillas, alunita)",
+   "nombre": "Composición de las micas blancas (posición del Al-OH)",
+   "estilo": "composicion",
+   "escala": "composicion",
+   "que_mide": "Se desplaza con la posición de la absorción Al-OH: bajo = Al-rico (paragonita, moscovita rica en Al, caolinita bien ordenada); alto = Al-pobre (fengita).",
+   "que_no_distingue": "Es orientativo; solo vale donde hay contenido Al-OH (se enmascara donde el contenido es bajo).",
+   "lectura": "Azul: micas blancas ricas en Al; rojo: fengíticas. Los cambios laterales pueden marcar zonación de la alteración.",
+   "expresion": {
+    "aster": "5/7"
+   },
+   "referencia": "Cudahy (2012)",
+   "nivel": "free",
+   "mascara_por": {
+    "id": "aloh_contenido",
+    "percentil": 50
+   }
+  },
+  {
+   "id": "argilica_avanzada",
+   "familia": "Al-OH (micas blancas, arcillas, alunita)",
+   "nombre": "Alunita, caolinita, pirofilita (argílica avanzada)",
+   "estilo": "aloh",
+   "escala": "cantidad",
+   "que_mide": "Absorción hacia 2,17 µm (banda 5) respecto a 1,65 y 2,21 µm (bandas 4 y 6).",
+   "que_no_distingue": "Alunita frente a caolinita o pirofilita; las lateritas caoliníticas también lo suben.",
+   "lectura": "Alto: alteración argílica avanzada (sistemas epitermales de alta sulfuración) o caolinización.",
+   "expresion": {
+    "aster": "(4+6)/5"
+   },
+   "referencia": "Rowan y Mars (2003); Kalinowski y Oliver (2004)",
+   "nivel": "free"
+  },
+  {
+   "id": "caolin",
+   "familia": "Al-OH (micas blancas, arcillas, alunita)",
+   "nombre": "Grupo de la caolinita",
+   "estilo": "aloh",
+   "escala": "cantidad",
+   "que_mide": "Doblete de la caolinita (2,165 y 2,205 µm): más absorción en la banda 5 que en la 6.",
+   "que_no_distingue": "Caolinita frente a dickita, halloysita o pirofilita.",
+   "lectura": "Alto: caolinita (alteración argílica, meteorización, lateritas).",
+   "expresion": {
+    "aster": "6/5"
+   },
+   "referencia": "Cudahy (2012)",
+   "nivel": "free"
+  },
+  {
+   "id": "laterita_alteracion",
+   "familia": "Al-OH (micas blancas, arcillas, alunita)",
+   "nombre": "Laterita y alteración (1,65 / 2,17 µm)",
+   "estilo": "aloh",
+   "escala": "cantidad",
+   "que_mide": "Brillo a 1,65 µm frente a la absorción de 2,17 µm (caolinita, gibbsita, alunita).",
+   "que_no_distingue": "Coraza laterítica frente a alteración hidrotermal argílica: interpretar con el contexto (relieve, Fe3+).",
+   "lectura": "Alto: lateritas y zonas alteradas con arcillas Al-OH.",
+   "expresion": {
+    "aster": "4/5"
+   },
+   "referencia": "Kalinowski y Oliver (2004)",
+   "nivel": "free"
+  },
+  {
+   "id": "mgoh_contenido",
+   "familia": "Mg-OH y carbonatos (clorita, epidota, anfíboles, calcita, dolomita)",
+   "nombre": "Mg-OH y carbonatos",
+   "estilo": "mgoh",
+   "escala": "cantidad",
+   "que_mide": "Absorción de 2,30–2,35 µm (bandas 7 y 8) respecto a sus hombros (6 y 9): clorita, epidota, anfíboles, talco, serpentina, calcita, dolomita.",
+   "que_no_distingue": "Clorita frente a epidota, anfíbol o carbonato.",
+   "lectura": "Alto: alteración propilítica, rocas máficas y ultramáficas alteradas, carbonatos.",
+   "expresion": {
+    "aster": "(6+9)/(7+8)"
+   },
+   "referencia": "Cudahy (2012)",
+   "nivel": "free"
+  },
+  {
+   "id": "propilitica",
+   "familia": "Mg-OH y carbonatos (clorita, epidota, anfíboles, calcita, dolomita)",
+   "nombre": "Carbonatos, clorita y epidota (RBD8)",
+   "estilo": "mgoh",
+   "escala": "cantidad",
+   "que_mide": "Profundidad relativa de la absorción en 2,33 µm (banda 8) respecto a las bandas 7 y 9.",
+   "que_no_distingue": "Calcita frente a clorita o epidota.",
+   "lectura": "Alto: alteración propilítica y carbonatos.",
+   "expresion": {
+    "aster": "(7+9)/8"
+   },
+   "referencia": "Rowan y Mars (2003)",
+   "nivel": "free"
+  },
+  {
+   "id": "mgoh_composicion",
+   "familia": "Mg-OH y carbonatos (clorita, epidota, anfíboles, calcita, dolomita)",
+   "nombre": "Composición Mg-OH y carbonatos",
+   "estilo": "composicion",
+   "escala": "composicion",
+   "que_mide": "Posición de la absorción de 2,30–2,35 µm (orientativo): bajo hacia dolomita, magnesita y clorita; alto hacia calcita, epidota y anfíbol.",
+   "que_no_distingue": "Es orientativo; solo vale donde hay contenido Mg-OH (se enmascara donde el contenido es bajo).",
+   "lectura": "Azul: dolomita, magnesita, clorita; rojo: calcita, epidota, anfíbol.",
+   "expresion": {
+    "aster": "7/8"
+   },
+   "referencia": "Cudahy (2012)",
+   "nivel": "free",
+   "mascara_por": {
+    "id": "mgoh_contenido",
+    "percentil": 50
+   }
+  },
+  {
+   "id": "cuarzo_tir",
+   "familia": "Sílice y cuarzo (térmico, 90 m)",
+   "nombre": "Cuarzo (índice QI, térmico)",
+   "estilo": "sio2",
+   "escala": "cantidad",
+   "que_mide": "Banda de reststrahlen del cuarzo: emisividad alta en 8,6 µm (banda 11) frente a 8,3 y 9,1 µm (bandas 10 y 12).",
+   "que_no_distingue": "Cuarzo de vena, cuarcita, arenas cuarzosas y sílice hidrotermal entre sí; los feldespatos lo rebajan.",
+   "lectura": "Alto: rocas y suelos ricos en cuarzo (cuarcitas, arenas, silicificación).",
+   "expresion": {
+    "aster": "(11*11)/(10*12)"
+   },
+   "referencia": "Ninomiya et al. (2005)",
+   "nivel": "free"
+  },
+  {
+   "id": "silice_tir",
+   "familia": "Sílice y cuarzo (térmico, 90 m)",
+   "nombre": "Contenido de sílice (térmico)",
+   "estilo": "sio2",
+   "escala": "cantidad",
+   "que_mide": "Contraste entre 10,6 µm (banda 13) y 8,3 µm (banda 10), donde los silicatos ricos en sílice tienen menos emisividad.",
+   "que_no_distingue": "Sílice libre (cuarzo) frente a silicatos félsicos (feldespatos, micas).",
+   "lectura": "Alto: rocas félsicas y silíceas; bajo: rocas máficas.",
+   "expresion": {
+    "aster": "13/10"
+   },
+   "referencia": "Cudahy (2012)",
+   "nivel": "free"
+  },
+  {
+   "id": "carbonatos_tir",
+   "familia": "Carbonatos (térmico, 90 m)",
+   "nombre": "Carbonatos (índice CI, térmico)",
+   "estilo": "co3",
+   "escala": "cantidad",
+   "que_mide": "Emisividad baja de calcita y dolomita hacia 11,3 µm (banda 14) frente a 10,6 µm (banda 13).",
+   "que_no_distingue": "Calcita frente a dolomita; algunas rocas máficas también lo suben.",
+   "lectura": "Alto: calizas, dolomías, mármoles y carbonatación.",
+   "expresion": {
+    "aster": "13/14"
+   },
+   "referencia": "Ninomiya et al. (2005)",
+   "nivel": "free"
+  },
+  {
+   "id": "mafico_tir",
+   "familia": "Rocas máficas y ultramáficas (térmico, 90 m)",
+   "nombre": "Rocas máficas (índice MI, térmico)",
+   "estilo": "mafico",
+   "escala": "cantidad",
+   "que_mide": "Forma de la emisividad entre 9,1 y 11,3 µm (bandas 12 a 14) de piroxenos, olivino y anfíboles.",
+   "que_no_distingue": "Máfica frente a ultramáfica; los carbonatos lo distorsionan.",
+   "lectura": "Alto: rocas máficas y ultramáficas (basaltos, gabros, cinturones de rocas verdes).",
+   "expresion": {
+    "aster": "(12*13*13*13)/(14*14*14*14)"
+   },
+   "referencia": "Ninomiya et al. (2005)",
+   "nivel": "free"
+  }
+ ],
+ "acp": [
+  {
+   "id": "crosta_fe",
+   "familia": "Fe3+ (óxidos e hidróxidos férricos)",
+   "nombre": "Óxidos de hierro por ACP dirigida (Crósta)",
+   "estilo": "fe3",
+   "escala": "cantidad",
+   "que_mide": "La componente principal que contrapone la banda roja (donde el Fe3+ refleja) a la azul o verde (donde absorbe), calculada solo con los píxeles de la zona. Aísla mejor que un cociente el óxido de hierro frente al brillo general.",
+   "que_no_distingue": "Gossan frente a laterita; es relativo a la zona (cambia si cambia la zona).",
+   "lectura": "Alto: óxidos de hierro.",
+   "bandas": {
+    "sentinel2": [
+     "2",
+     "4",
+     "8",
+     "11"
+    ],
+    "landsat_oli": [
+     "2",
+     "4",
+     "5",
+     "6"
+    ],
+    "landsat_tm": [
+     "1",
+     "3",
+     "4",
+     "5"
+    ],
+    "aster": [
+     "1",
+     "2",
+     "3N",
+     "4"
+    ]
+   },
+   "clave": {
+    "sentinel2": [
+     "4",
+     "2"
+    ],
+    "landsat_oli": [
+     "4",
+     "2"
+    ],
+    "landsat_tm": [
+     "3",
+     "1"
+    ],
+    "aster": [
+     "2",
+     "1"
+    ]
+   },
+   "referencia": "Crósta y Moore (1989); Loughlin (1991)",
+   "nivel": "free"
+  },
+  {
+   "id": "crosta_oh",
+   "familia": "Hidroxilos y carbonatos (Al-OH, Mg-OH, CO3)",
+   "nombre": "Hidroxilos por ACP dirigida (Crósta)",
+   "estilo": "oh",
+   "escala": "cantidad",
+   "que_mide": "La componente principal que contrapone el SWIR1 (donde las arcillas y micas reflejan) al SWIR2 (donde absorben), calculada solo con los píxeles de la zona.",
+   "que_no_distingue": "Los mismos minerales que 'hidroxilos' entre sí; es relativo a la zona.",
+   "lectura": "Alto: minerales con hidroxilo o carbonato.",
+   "bandas": {
+    "sentinel2": [
+     "2",
+     "8",
+     "11",
+     "12"
+    ],
+    "landsat_oli": [
+     "2",
+     "5",
+     "6",
+     "7"
+    ],
+    "landsat_tm": [
+     "1",
+     "4",
+     "5",
+     "7"
+    ],
+    "aster": [
+     "1",
+     "3N",
+     "4",
+     "6"
+    ]
+   },
+   "clave": {
+    "sentinel2": [
+     "11",
+     "12"
+    ],
+    "landsat_oli": [
+     "6",
+     "7"
+    ],
+    "landsat_tm": [
+     "5",
+     "7"
+    ],
+    "aster": [
+     "4",
+     "6"
+    ]
+   },
+   "referencia": "Crósta y Moore (1989); Loughlin (1991)",
+   "nivel": "free"
+  },
+  {
+   "id": "crosta_fh",
+   "familia": "Alteración (óxidos de hierro + hidroxilos)",
+   "nombre": "Óxidos de hierro + hidroxilos juntos (imagen F+H)",
+   "estilo": "fe3",
+   "escala": "cantidad",
+   "que_mide": "Suma de las dos componentes anteriores en unidades de z robusto: es alta solo donde coinciden óxidos de hierro y minerales con hidroxilo, la firma típica de las zonas alteradas y oxidadas (gossan sobre alteración argílica o fílica).",
+   "que_no_distingue": "Alteración hidrotermal frente a lateritas arcillosas y ferruginosas; es relativo a la zona.",
+   "lectura": "Alto: coincidencia de óxidos de hierro e hidroxilos (blanco prioritario de alteración).",
+   "combina": [
+    "crosta_fe",
+    "crosta_oh"
+   ],
+   "bandas": {
+    "sentinel2": [
+     "2",
+     "4",
+     "8",
+     "11",
+     "12"
+    ],
+    "landsat_oli": [
+     "2",
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    "landsat_tm": [
+     "1",
+     "3",
+     "4",
+     "5",
+     "7"
+    ],
+    "aster": [
+     "1",
+     "2",
+     "3N",
+     "4",
+     "6"
+    ]
+   },
+   "referencia": "Loughlin (1991)",
+   "nivel": "free"
+  }
+ ],
+ "rgb": [
+  {
+   "id": "rgb_sabins_arcilla_fe",
+   "nombre": "Arcilla y óxidos de hierro",
+   "referencia": "Sabins (1999)",
+   "nivel": "free",
+   "sentinel2": [
+    "4/11",
+    "4/2",
+    "11/12"
+   ],
+   "landsat_oli": [
+    "4/6",
+    "4/2",
+    "6/7"
+   ],
+   "landsat_tm": [
+    "3/5",
+    "3/1",
+    "5/7"
+   ],
+   "aster": [
+    "2/4",
+    "2/1",
+    "4/6"
+   ],
+   "lectura": "Rojo = Fe3+ con poca reflectancia SWIR; verde = óxidos; azul = hidroxilos/carbonatos."
+  },
+  {
+   "id": "rgb_carbonato_hidroxilo",
+   "nombre": "Absorción de carbonatos e hidroxilos",
+   "referencia": "Schetselaar et al. (2008)",
+   "nivel": "free",
+   "sentinel2": [
+    "12",
+    "4",
+    "3"
+   ],
+   "landsat_oli": [
+    "7",
+    "4",
+    "3"
+   ],
+   "landsat_tm": [
+    "7",
+    "3",
+    "2"
+   ],
+   "aster": [
+    "6",
+    "2",
+    "1"
+   ],
+   "lectura": "Las zonas con hidroxilos o carbonatos (absorben en el SWIR2) pierden rojo y salen verde-azuladas."
+  },
+  {
+   "id": "rgb_oxidos_sulfatos",
+   "nombre": "Óxidos y sulfatos de hierro",
+   "referencia": "Schetselaar et al. (2008)",
+   "nivel": "free",
+   "sentinel2": [
+    "12",
+    "4",
+    "2"
+   ],
+   "landsat_oli": [
+    "7",
+    "4",
+    "2"
+   ],
+   "landsat_tm": [
+    "7",
+    "3",
+    "1"
+   ],
+   "lectura": "Los óxidos de hierro (rojo alto, azul bajo) salen en tonos anaranjados y verdosos frente al fondo."
+  },
+  {
+   "id": "rgb_estructuras",
+   "nombre": "Estructuras",
+   "referencia": "van der Meer et al. (2012)",
+   "nivel": "free",
+   "sentinel2": [
+    "12",
+    "11",
+    "4"
+   ],
+   "landsat_oli": [
+    "7",
+    "6",
+    "4"
+   ],
+   "landsat_tm": [
+    "7",
+    "5",
+    "3"
+   ],
+   "aster": [
+    "6",
+    "4",
+    "2"
+   ],
+   "lectura": "Realza el relieve, las fracturas y los contactos litológicos."
+  },
+  {
+   "id": "rgb_carbonato_silicico",
+   "nombre": "Carbonato silícico",
+   "referencia": "van der Meer et al. (2012)",
+   "nivel": "free",
+   "sentinel2": [
+    "12",
+    "8",
+    "3"
+   ],
+   "landsat_oli": [
+    "7",
+    "5",
+    "3"
+   ],
+   "landsat_tm": [
+    "7",
+    "4",
+    "2"
+   ],
+   "aster": [
+    "6",
+    "3N",
+    "1"
+   ],
+   "lectura": "Separa las rocas carbonatadas de las silíceas por su brillo relativo en SWIR y NIR."
+  },
+  {
+   "id": "rgb_aster_alteracion",
+   "nombre": "Alteración: Al-OH · Mg-OH · Fe3+",
+   "referencia": "Composición sobre los productos de Cudahy (2012)",
+   "nivel": "free",
+   "aster": [
+    "(5+7)/6",
+    "(6+9)/(7+8)",
+    "2/1"
+   ],
+   "lectura": "Rojo = Al-OH (fílica, argílica); verde = Mg-OH y carbonatos (propilítica, máficas); azul = óxidos férricos. Los tonos mezcla indican asociaciones (amarillo = Al-OH + Mg-OH)."
+  },
+  {
+   "id": "rgb_aster_rbd",
+   "nombre": "Argílica avanzada · fílica · propilítica",
+   "referencia": "Profundidades relativas de banda de Rowan y Mars (2003)",
+   "nivel": "free",
+   "aster": [
+    "(4+6)/5",
+    "(5+7)/6",
+    "(7+9)/8"
+   ],
+   "lectura": "Rojo = alunita, caolinita, pirofilita; verde = sericita, moscovita, illita; azul = carbonatos, clorita, epidota. Útil para ver la zonación de un sistema de alteración."
+  },
+  {
+   "id": "rgb_aster_swir",
+   "nombre": "SWIR 4 · 6 · 8",
+   "referencia": "Composición de bandas SWIR habitual en ASTER",
+   "nivel": "free",
+   "aster": [
+    "4",
+    "6",
+    "8"
+   ],
+   "lectura": "Magenta = absorción en 2,20 µm (arcillas y micas Al-OH); amarillo = absorción en 2,33 µm (carbonatos, clorita, epidota)."
+  },
+  {
+   "id": "rgb_aster_tir",
+   "nombre": "Térmico: cuarzo · carbonatos · máficas",
+   "referencia": "Ninomiya et al. (2005)",
+   "nivel": "free",
+   "aster": [
+    "(11*11)/(10*12)",
+    "13/14",
+    "(12*13*13*13)/(14*14*14*14)"
+   ],
+   "lectura": "Rojo = cuarzo; verde = carbonatos; azul = rocas máficas (90 m)."
+  }
+ ],
+ "objetivos": [
+  {
+   "id": "obj_alteracion",
+   "nombre": "Alteración hidrotermal (arcillas y óxidos de hierro)",
+   "nivel": "free",
+   "minimo": 2,
+   "componentes": [
+    {
+     "ids": [
+      "hidroxilos"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "fe3_ct",
+      "fe3_ferrico"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "gossan"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "aloh_contenido"
+     ],
+     "signo": 1
+    }
+   ],
+   "que_busca": "Donde coinciden anomalías de hidroxilos (arcillas, micas, carbonatos) y de óxidos de hierro: la huella en superficie de la alteración hidrotermal oxidada. Es la idea de la imagen F+H de Loughlin (1991), hecha con cocientes.",
+   "lectura": "Media de las anomalías (z robusto) de sus índices en la zona: alto donde varios suben a la vez.",
+   "que_no_distingue": "Alteración hidrotermal frente a meteorización (lateritas, suelos rojos arcillosos); con Sentinel-2 o Landsat, tampoco el tipo de alteración (fílica, argílica).",
+   "referencia": "Sabins (1999); Loughlin (1991)"
+  },
+  {
+   "id": "obj_gossan",
+   "nombre": "Gossan y sulfuros oxidados",
+   "nivel": "free",
+   "minimo": 2,
+   "componentes": [
+    {
+     "ids": [
+      "gossan"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "fe3_ct",
+      "fe3_ferrico"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "fe3_swir"
+     ],
+     "signo": 1
+    }
+   ],
+   "que_busca": "Óxidos e hidróxidos de hierro con el contraste SWIR/visible de los gossans (sombreros de hierro sobre sulfuros oxidados).",
+   "lectura": "Media de las anomalías (z robusto) de sus índices: alto donde el hierro férrico es anómalo en las tres medidas.",
+   "que_no_distingue": "Gossan frente a coraza laterítica, areniscas rojas o arenas ferruginosas.",
+   "referencia": "van der Meer et al. (2012)"
+  },
+  {
+   "id": "obj_mafico",
+   "nombre": "Rocas máficas y carbonatización (Fe2+ y Mg-OH)",
+   "nivel": "free",
+   "minimo": 2,
+   "componentes": [
+    {
+     "ids": [
+      "fe2"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "fe2_silicatos"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "mgoh_contenido"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "mafico_tir"
+     ],
+     "signo": 1
+    }
+   ],
+   "que_busca": "Silicatos ferrosos junto con Mg-OH y carbonatos (clorita, epidota, anfíbol, calcita) y, en el térmico, rocas máficas: rocas máficas y ultramáficas o su alteración propilítica y carbonatada.",
+   "lectura": "Media de las anomalías (z robusto) de sus índices. Necesita ASTER: con Sentinel-2 o Landsat solo queda el hierro ferroso, que ya es un índice.",
+   "que_no_distingue": "Roca máfica fresca frente a alteración clorítica o propilítica; clorita frente a epidota, anfíbol o carbonato.",
+   "referencia": "Rowan y Mars (2003); Ninomiya et al. (2005)"
+  },
+  {
+   "id": "obj_silice",
+   "nombre": "Sílice y silicificación (térmico de ASTER)",
+   "nivel": "free",
+   "minimo": 2,
+   "componentes": [
+    {
+     "ids": [
+      "cuarzo_tir"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "silice_tir"
+     ],
+     "signo": 1
+    }
+   ],
+   "que_busca": "Cuarzo y sílice libre en el infrarrojo térmico: cuarzo hidrotermal y zonas silicificadas (sílice oquerosa de los epitermales), también cuarcitas y arenas cuarzosas.",
+   "lectura": "Media de las anomalías (z robusto) de los dos índices térmicos (90 m).",
+   "que_no_distingue": "Sílice hidrotermal frente a cuarcitas, areniscas o arenas eólicas; resolución de 90 m.",
+   "referencia": "Ninomiya et al. (2005); Cudahy (2012)"
+  },
+  {
+   "id": "obj_argilica",
+   "nombre": "Argílica avanzada (alunita, caolinita, pirofilita; ASTER)",
+   "nivel": "free",
+   "minimo": 2,
+   "componentes": [
+    {
+     "ids": [
+      "argilica_avanzada"
+     ],
+     "signo": 1
+    },
+    {
+     "ids": [
+      "caolin"
+     ],
+     "signo": 1
+    }
+   ],
+   "que_busca": "Absorciones Al-OH de la alteración argílica avanzada (alunita, caolinita, dickita, pirofilita), la de los epitermales de alta sulfuración y los litocapes de pórfidos.",
+   "lectura": "Media de las anomalías (z robusto) de los dos índices SWIR de ASTER (2000-2008).",
+   "que_no_distingue": "Alunita frente a caolinita o pirofilita; argílica hidrotermal frente a lateritas caoliníticas.",
+   "referencia": "Rowan y Mars (2003); Cudahy (2012)"
+  }
+ ],
+ "referencias": {
+  "Crósta y Moore (1989)": "Crósta A.P., Moore J.McM. (1989) Enhancement of Landsat Thematic Mapper imagery for residual soil mapping in SW Minas Gerais State, Brazil. 7th Thematic Conference on Remote Sensing for Exploration Geology.",
+  "Cudahy (2012)": "Cudahy T. (2012) Satellite ASTER Geoscience Product Notes for Australia. CSIRO ePublish EP-30-07-12-44.",
+  "Kalinowski y Oliver (2004)": "Kalinowski A., Oliver S. (2004) ASTER Mineral Index Processing Manual. Geoscience Australia.",
+  "Loughlin (1991)": "Loughlin W.P. (1991) Principal component analysis for alteration mapping. Photogrammetric Engineering and Remote Sensing 57 (9).",
+  "Moradi et al. (2017)": "Moradi et al. (2017). Cita heredada de ILE_Resumen.xlsx; referencia completa pendiente de verificar.",
+  "Ninomiya et al. (2005)": "Ninomiya Y., Fu B., Cudahy T. (2005) Detecting lithology with ASTER multispectral thermal infrared radiance-at-sensor data. Remote Sensing of Environment 99.",
+  "Rowan y Mars (2003)": "Rowan L.C., Mars J.C. (2003) Lithologic mapping in the Mountain Pass, California area using ASTER data. Remote Sensing of Environment 84.",
+  "Sabins (1999)": "Sabins F.F. (1999) Remote sensing for mineral exploration. Ore Geology Reviews 14.",
+  "Schetselaar et al. (2008)": "Schetselaar et al. (2008). Cita heredada de ILE_Resumen.xlsx; referencia completa pendiente de verificar.",
+  "van der Meer et al. (2012)": "van der Meer F.D. et al. (2012) Multi- and hyperspectral geologic remote sensing: a review. JAG 14.",
+  "van der Meer et al. (2014)": "van der Meer F.D. et al. (2014) Potential of ESA's Sentinel-2 for geological applications. Remote Sensing of Environment 148."
+ },
+ "migracion_desde_v07": {
+  "FeOOH": "fe3_ct (cociente en vez de normalizado: misma información)",
+  "Óxidos de Hierro": "fe3_ferrico",
+  "Óxidos de Hierro Normalizados": "fe3_ferrico",
+  "Arcillas": "hidroxilos",
+  "Dickita": "hidroxilos",
+  "Kaolinita": "hidroxilos (en ASTER: caolin)",
+  "Montmorillonita": "hidroxilos",
+  "Montmorillonita+Illita": "hidroxilos (en ASTER: aloh_contenido)",
+  "Halita": "hidroxilos",
+  "Ortoclasa": "hidroxilos",
+  "Arcillas y Silicatos": "hidroxilos_nir",
+  "Alteración Propilitica": "hidroxilos_nir (en ASTER: propilitica)",
+  "Pirofilita": "hidroxilos_nir (en ASTER: argilica_avanzada)",
+  "Anhidrita": "fe3_swir (8/11 es el inverso de 11/8)",
+  "Microclina": "fe3_swir",
+  "Pirita": "retirado (B6/B4 es borde rojo: vegetación, no pirita)",
+  "Sulfatos": "retirado (igual que Pirita)",
+  "Sericita y Mica": "retirado en S2 (B5/B6 es borde rojo: vegetación); en ASTER: aloh_contenido",
+  "Carbonatos": "retirado en S2 (B5/B6); en ASTER: propilitica y carbonatos_tir",
+  "Alunita y Jarosita": "retirado (B8/B6 es NIR/borde rojo: vegetación o absorción Fe3+ 0,87 µm, no alunita); en ASTER: argilica_avanzada",
+  "Lepidolita": "retirado (B8/B6, ídem)",
+  "Clorita": "retirado en S2 (B8/B6, ídem); en ASTER: mgoh_contenido",
+  "Cuarzo": "retirado en S2 (el cuarzo solo tiene firma en el térmico); en ASTER: cuarzo_tir",
+  "Biotita": "retirado en S2 (B7/B6); en ASTER: fe2_silicatos"
+ }
+}
