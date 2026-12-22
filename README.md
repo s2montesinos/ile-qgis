@@ -18,7 +18,7 @@ QGIS **3.40 or newer**, including **QGIS 4.x (Qt6)**. No extra Python packages.
 
 ## Install
 - **From the QGIS Official Plugin Repository** (recommended): *Plugins → Manage and Install Plugins → All*, search for **ILE**. Enable *“Show also experimental plugins”* while it is marked experimental.
-- **From the ZIP**: download `ile_free_<version>.zip` from the [Releases](https://github.com/s2montesinos/ile-qgis/releases) and use *Plugins → Manage and Install Plugins → Install from ZIP*.
+- **From the ZIP**: download `ILE_<version>.zip` from the [Releases](https://github.com/s2montesinos/ile-qgis/releases) and use *Plugins → Manage and Install Plugins → Install from ZIP*.
 
 After install you get the **ILE** menu and toolbar icon (main entry: *Full analysis (one click)*) and the **ILE** group in the *Processing Toolbox* (7 algorithms, usable in batch and in the Graphical Modeler).
 
@@ -45,6 +45,6 @@ Complemento de QGIS para exploración geológica y minera con **imágenes gratui
 
 **Requisitos:** QGIS **3.40 o posterior**, incluido **QGIS 4.x (Qt6)**.
 
-**Instalación:** desde el **Repositorio oficial de complementos de QGIS** (busca *ILE*; activa “Mostrar también los complementos experimentales”), o *Complementos → Instalar a partir de ZIP* con `ile_free_<versión>.zip`.
+**Instalación:** desde el **Repositorio oficial de complementos de QGIS** (busca *ILE*; activa “Mostrar también los complementos experimentales”), o *Complementos → Instalar a partir de ZIP* con `ILE_<versión>.zip`.
 
 **Licencia:** GPL v2 o posterior. © 2024–2026 Salomón Montesinos Melendo — [GEODIM](https://www.geodim.es).
